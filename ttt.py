@@ -123,3 +123,6 @@ while running == True:
             #turn = "X"
             #if checkwin() == True:
                 #running = False
+
+print("type anything to terminate")
+input()
