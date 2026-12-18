@@ -1,7 +1,6 @@
 from random import randint
 from time import sleep
 import ai
-depth = 1
 print("Would you like to play first or second? 1 = first, 2 = second")
 if int(input()) == 1:
     turn = "X"
@@ -97,7 +96,7 @@ while running == True:
                     running = False
     else:
         player = "O"
-        move = ai.ai(available(), lisst, checkwin, depth, player)
+        move = ai.ai(available(), lisst, checkwin, player)
         move
         printboard()
         turn = "X"
