@@ -1,8 +1,14 @@
 from random import randint
-turn = "X"
+from time import sleep
+import ai
+depth = 1
+print("Would you like to play first or second? 1 = first, 2 = second")
+if int(input()) == 1:
+    turn = "X"
+else:
+    turn = "O"
 running = True
 #print(randint(1,10))
-
 lisst = {1 : "1", 2 : "2", 3 : "3", 4 : "4", 5 : "5", 6 : "6", 7 : "7", 8 : "8", 9 : "9"}
 def printboard():
     print(lisst[1], "|", lisst[2], "|", lisst[3])
@@ -32,7 +38,7 @@ def available():
         table.append(9)
     return(table)
 
-def checkwin():
+def checkwin(lisst):
     if lisst[1] == lisst[2] == lisst[3]:
         print("win for", lisst[1])
         printboard()
@@ -65,11 +71,20 @@ def checkwin():
         print("win for", lisst[3])
         printboard()
         return True
+    return False
 
 while running == True:
     if turn == "X":
         if len(available()) == 0:
             running = False
+        #player = "X"
+        #move = ai.ai(available(), lisst, checkwin, depth, player)
+        #move
+        #printboard()
+        #turn = "O"
+        #sleep(1)
+        #if checkwin(lisst) == True:
+        #    running = False
         else:
             print("what do you want to turn into X")
             num = int(input())
@@ -78,16 +93,23 @@ while running == True:
             else:
                 lisst[num] = "X"
                 turn = "O"
-                if checkwin() == True:
+                if checkwin(lisst) == True:
                     running = False
     else:
-        table = available()
-        lisst[table[randint(0,len(table) - 1)]] = "O"
+        player = "O"
+        move = ai.ai(available(), lisst, checkwin, depth, player)
+        move
         printboard()
-        print("Response played")
         turn = "X"
-        if checkwin() == True:
-              running = False
+        if checkwin(lisst) == True:
+            running = False
+        #table = available()
+        #lisst[table[randint(0,len(table) - 1)]] = "O"
+        #printboard()
+        #print("Response played")
+        #turn = "X"
+        #if checkwin() == True:
+             # running = False
 
 
         
