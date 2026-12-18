@@ -39,42 +39,28 @@ def available():
 
 def checkwin(lisst):
     if lisst[1] == lisst[2] == lisst[3]:
-        print("win for", lisst[1])
-        printboard()
         return True
     if lisst[4] == lisst[5] == lisst[6]:
-        print("win for", lisst[4])
-        printboard()
         return True
     if lisst[7] == lisst[8] == lisst[9]:
-        print("win for", lisst[7])
-        printboard()
         return True
     if lisst[1] == lisst[4] == lisst[7]:
-        print("win for", lisst[1])
-        printboard()
         return True
     if lisst[2] == lisst[5] == lisst[8]:
-        print("win for", lisst[2])
-        printboard()
         return True
     if lisst[3] == lisst[6] == lisst[9]:
-        print("win for", lisst[3])
-        printboard()
         return True
     if lisst[1] == lisst[5] == lisst[9]:
-        print("win for", lisst[1])
-        printboard()
         return True
     if lisst[3] == lisst[5] == lisst[7]:
-        print("win for", lisst[3])
-        printboard()
         return True
     return False
 
 while running == True:
     if turn == "X":
         if len(available()) == 0:
+            printboard()
+            print("draw")
             running = False
         #player = "X"
         #move = ai.ai(available(), lisst, checkwin, depth, player)
@@ -93,15 +79,22 @@ while running == True:
                 lisst[num] = "X"
                 turn = "O"
                 if checkwin(lisst) == True:
+                    print("win for X")
                     running = False
     else:
-        player = "O"
-        move = ai.ai(available(), lisst, checkwin, player)
-        move
-        printboard()
-        turn = "X"
-        if checkwin(lisst) == True:
+        if len(available()) == 0:
             running = False
+            printboard()
+            print("draw")
+        else:
+            player = "O"
+            move = ai.ai(available(), lisst, checkwin, player)
+            move
+            printboard()
+            turn = "X"
+            if checkwin(lisst) == True:
+                print("win for O")
+                running = False
         #table = available()
         #lisst[table[randint(0,len(table) - 1)]] = "O"
         #printboard()
