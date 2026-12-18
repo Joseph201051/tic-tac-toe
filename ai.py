@@ -1,6 +1,6 @@
 from random import randint
 
-def ai(available, board, checkwin, depth, player):
+def ai(available, board, checkwin, player):
     for x in available:
         board1 = board.copy()
         board1[x] = player
