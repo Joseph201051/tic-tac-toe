@@ -11,7 +11,9 @@ running = True
 lisst = {1 : "1", 2 : "2", 3 : "3", 4 : "4", 5 : "5", 6 : "6", 7 : "7", 8 : "8", 9 : "9"}
 def printboard():
     print(lisst[1], "|", lisst[2], "|", lisst[3])
+    print("---------")
     print(lisst[4], "|", lisst[5], "|", lisst[6])
+    print("---------")
     print(lisst[7], "|", lisst[8], "|", lisst[9])
 printboard()
 
@@ -79,6 +81,7 @@ while running == True:
                 lisst[num] = "X"
                 turn = "O"
                 if checkwin(lisst) == True:
+                    printboard()
                     print("win for X")
                     running = False
     else:
