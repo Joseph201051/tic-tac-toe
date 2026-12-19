@@ -61,7 +61,6 @@ def checkwin(lisst):
 while running == True:
     if turn == "X":
         if len(available()) == 0:
-            printboard()
             print("draw")
             running = False
         #player = "X"
