@@ -4,3 +4,4 @@ Ahh
 
 
 Wow the ai can spot a win in one move now
+Wow the ai can spot your one win in one move and block it now
